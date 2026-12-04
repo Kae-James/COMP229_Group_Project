@@ -33,7 +33,7 @@ export default function Register() {
 
   return (
     <section className="section narrow">
-      <h1>Register</h1>
+      <h1>Sign up</h1>
       {error && <p className="error" role="alert">{error}</p>}
 
       <form className="card form" onSubmit={handleSubmit}>
@@ -53,10 +53,10 @@ export default function Register() {
           Confirm password
           <input type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} required autoComplete="new-password" />
         </label>
-        <button className="button primary" type="submit">Register</button>
+        <button className="button primary" type="submit">Sign up</button>
       </form>
 
-      <p>Already have an account? <Link to="/login">Login</Link></p>
+      <p>Already have an account? <Link to="/login">Sign in</Link></p>
     </section>
   )
 }

@@ -28,9 +28,9 @@ export default function Login() {
 
   return (
     <section className="section narrow">
-      <h1>Login</h1>
+      <h1>Sign in</h1>
 
-      {state?.registered && <p className="notice" role="status">Account created. Please log in.</p>}
+      {state?.registered && <p className="notice" role="status">Account created. Please sign in.</p>}
       {error && <p className="error" role="alert">{error}</p>}
 
       <form className="card form" onSubmit={handleSubmit}>
@@ -42,10 +42,10 @@ export default function Login() {
           Password
           <input type="password" name="password" value={formData.password} onChange={handleChange} required autoComplete="current-password" />
         </label>
-        <button className="button primary" type="submit">Login</button>
+        <button className="button primary" type="submit">Sign in</button>
       </form>
 
-      <p>New here? <Link to="/register">Register</Link></p>
+      <p>New here? <Link to="/register">Sign up</Link></p>
     </section>
   )
 }

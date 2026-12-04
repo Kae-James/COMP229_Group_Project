@@ -8,6 +8,7 @@ import Register from './pages/Register.jsx'
 import Login from './pages/Login.jsx'
 import Dashboard from './pages/Dashboard.jsx'
 import AdminUsers from './pages/AdminUsers.jsx'
+import Profile from './pages/Profile.jsx'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/food" element={<ProtectedRoute><RecordPage config={mealConfig} /></ProtectedRoute>} />
           <Route path="/goals" element={<ProtectedRoute><RecordPage config={goalConfig} /></ProtectedRoute>} />
 
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/admin/users" element={<ProtectedRoute adminOnly><AdminUsers /></ProtectedRoute>} />
 
           <Route path="*" element={<Home />} />
