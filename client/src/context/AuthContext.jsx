@@ -31,8 +31,15 @@ export function AuthProvider({ children }) {
     setUser(null)
   }
 
+  // Used by the My Profile page after the user edits their details.
+  function updateUser(changes) {
+    const updated = { ...user, ...changes }
+    localStorage.setItem('user', JSON.stringify(updated))
+    setUser(updated)
+  }
+
   return (
-    <AuthContext.Provider value={{ user, register, login, logout }}>
+    <AuthContext.Provider value={{ user, register, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   )
