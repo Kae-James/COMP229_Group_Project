@@ -5,7 +5,14 @@ const cors = require("cors");
 // server.js starts it locally; tests import it directly.
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+// CLIENT_URL can list several addresses, comma-separated
+// (e.g. the deployed site and localhost for development).
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+  .split(",")
+  .map((url) => url.trim().replace(/\/$/, ""))
+  .filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Public health check
