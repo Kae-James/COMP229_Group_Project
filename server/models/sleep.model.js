@@ -26,5 +26,5 @@ const sleepSchema = new mongoose.Schema(
         timestamps: true
     }
 );
-
+sleepSchema.index({ owner: 1, date: -1 });
 module.exports = mongoose.model("Sleep", sleepSchema, "sleeplogs");

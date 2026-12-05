@@ -46,4 +46,5 @@ const goalSchema = new mongoose.Schema(
         timestamps: true
     }
 );
+goalSchema.index({ owner: 1, startDate: -1 });
 module.exports = mongoose.model("Goal", goalSchema, "goals");
