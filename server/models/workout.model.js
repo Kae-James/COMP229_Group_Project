@@ -41,5 +41,5 @@ const workoutSchema = new mongoose.Schema(
     timestamps: true
   }
 );
-
+workoutSchema.index({ owner: 1, date: -1 });
 module.exports = mongoose.model("Workout", workoutSchema, "workouts");
