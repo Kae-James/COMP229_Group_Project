@@ -34,11 +34,15 @@ const handlers = (Model) => ({
     const doc = await Model.create({ ...withoutOwner(req.body), owner: req.user.id });
     res.status(201).json(doc);
   },
+list: async (req, res) => {
+  const sortField = Model.modelName === "Goal" ? "startDate" : "date";
 
-  list: async (req, res) => {
-    const docs = await Model.find({ owner: req.user.id }).sort({ date: -1 });
-    res.json(docs);
-  },
+  const docs = await Model.find({ owner: req.user.id })
+    .sort({ [sortField]: -1 })
+    .lean();
+
+  res.json(docs);
+},
 
   getOne: async (req, res) => {
     const doc = await findOwned(Model, req, res);
