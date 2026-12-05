@@ -1,17 +1,24 @@
-
 const mongoose = require("mongoose");
 
-const connectDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO_URI, {
-            dbName: "ActiveEra"
-        });
+// One shared connection. Locally it's opened once at startup; on Vercel each
+// serverless call awaits it, and warm instances reuse the open connection.
+let connection = null;
 
+const connectDB = () => {
+  if (!connection) {
+    connection = mongoose
+      .connect(process.env.MONGO_URI, { dbName: "ActiveEra" })
+      .then((conn) => {
         console.log("MongoDB connected successfully!");
-    } catch (error) {
+        return conn;
+      })
+      .catch((error) => {
+        connection = null; // let the next request try again
         console.error("MongoDB connection failed:", error.message);
-        process.exit(1);
-    }
+        throw error;
+      });
+  }
+  return connection;
 };
 
 module.exports = connectDB;
