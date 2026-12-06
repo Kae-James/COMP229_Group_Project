@@ -53,6 +53,7 @@ export default function Home() {
             <p className="hero-sub">
               Track your workouts, sleep and meals, set goals and see how far you have come.
             </p>
+            <p className="hero-sub">New in Release 2: My Profile, a live dashboard and your data saved in the cloud.</p>
             <div className="button-row">
               {user ? (
                 <Link className="button primary" to="/dashboard">Go to dashboard</Link>
