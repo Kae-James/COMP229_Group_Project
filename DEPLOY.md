@@ -2,6 +2,12 @@
 
 The app runs as two Vercel projects from this repo, plus the MongoDB Atlas database.
 
+## Live addresses
+
+- Site: https://active-era.vercel.app
+- API: https://active-era-api.vercel.app/api
+- API health check: https://active-era-api.vercel.app/api/health
+
 | Part | Vercel project root | What runs |
 |---|---|---|
 | API | `server` | Express app as one serverless function (`server/api/index.js`); `server/vercel.json` sends every request to it |
